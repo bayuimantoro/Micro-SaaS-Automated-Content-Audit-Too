@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Audit - {{ url }}</title>
+    <style>
+        /* CSS Murni biar PDF Generator/Print rapi */
+        body { 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+            color: #334155; 
+            margin: 0; 
+            padding: 40px; 
+            background-color: #ffffff;
+        }
+        .header { 
+            text-align: center; 
+            border-bottom: 4px solid #4f46e5; 
+            padding-bottom: 20px; 
+            margin-bottom: 40px; 
+        }
+        .logo { 
+            font-size: 36px; 
+            font-weight: 800; 
+            color: #0f172a; 
+            margin: 0; 
+            letter-spacing: -1px;
+        }
+        .logo span { color: #4f46e5; }
+        .subtitle { 
+            color: #64748b; 
+            font-size: 14px; 
+            margin-top: 5px; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .score-box { 
+            background: #f8fafc; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 12px; 
+            padding: 30px; 
+            text-align: center; 
+            margin-bottom: 40px; 
+        }
+        .score-title { 
+            font-size: 14px; 
+            color: #475569; 
+            text-transform: uppercase; 
+            font-weight: bold;
+            letter-spacing: 1px; 
+            margin-bottom: 10px; 
+        }
+        .score-value { 
+            font-size: 72px; 
+            font-weight: 900; 
+            color: #4f46e5; 
+            margin: 0; 
+            line-height: 1;
+        }
+        .score-max { 
+            font-size: 24px; 
+            color: #94a3b8; 
+            font-weight: normal;
+        }
+        .details-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-bottom: 40px; 
+        }
+        .details-table th { 
+            text-align: left; 
+            padding: 16px; 
+            background: #f1f5f9; 
+            color: #475569; 
+            border: 1px solid #cbd5e1; 
+            font-size: 12px; 
+            text-transform: uppercase; 
+            width: 30%; 
+            font-weight: bold;
+        }
+        .details-table td { 
+            padding: 16px; 
+            border: 1px solid #cbd5e1; 
+            color: #0f172a; 
+            font-size: 16px; 
+            font-weight: 600;
+            word-break: break-all;
+        }
+        .footer { 
+            text-align: center; 
+            font-size: 12px; 
+            color: #94a3b8; 
+            border-top: 1px solid #e2e8f0; 
+            padding-top: 20px; 
+            margin-top: 50px; 
+        }
+        .status-badge {
+            display: inline-block;
+            background-color: #d1fae5;
+            color: #059669;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        /* Sembunyikan tombol saat dicetak ke PDF */
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1 class="logo">Web Audit <span>Pro</span></h1>
+        <p class="subtitle">Official Analysis Report</p>
+    </div>
+
+    <div class="score-box">
+        <div class="score-title">Global Health Score</div>
+        <div class="score-value">{{ score }}<span class="score-max">/100</span></div>
+    </div>
+
+    <table class="details-table">
+        <tr>
+            <th>Target URL</th>
+            <td>{{ url }}</td>
+        </tr>
+        <tr>
+            <th>Title Tag SEO</th>
+            <td>{{ title }}</td>
+        </tr>
+        <tr>
+            <th>Status Audit</th>
+            <td><span class="status-badge">✔ Berhasil Dianalisis</span></td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        Dibuat secara otomatis oleh mesin Web Audit Pro. <br>
+        Dokumen ini valid dan ditujukan untuk keperluan optimasi SEO & Performa.
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;" class="no-print">
+        <button onclick="window.print()" style="padding: 12px 24px; background: #4f46e5; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px;">Save as PDF</button>
+        <button onclick="window.history.back()" style="padding: 12px 24px; background: #e2e8f0; color: #334155; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; margin-left: 10px;">Kembali</button>
+    </div>
+
+    <script>
+        // Auto trigger popup print/save as PDF pas halaman kebuka
+        window.onload = function() {
+            setTimeout(function() {
+                window.print();
+            }, 500); // Delay setengah detik biar CSS ke-load sempurna
+        };
+    </script>
+</body>
+</html>
